@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nihar Buliya | iOS Developer</title>
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Nihar Buliya is an iOS developer with 4+ years of experience building secure, scalable apps with Swift, SwiftUI and UIKit.">
+<style>
+:root {
+  --bg: #f5f5f7; --card: #fff; --text: #1d1d1f; --muted: #5f5f66; --line: #e2e2e7;
+  --blue: #0068d6; --tint: #e5f0fd; --green: #1d7f3a; --fill: #ececf0;
+  --nav: rgba(245,245,247,.82); --shadow: 0 8px 30px rgba(0,0,0,.06);
+  --kw: #9b2393; --str: #c41a16; --type: #0b4f79;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+[data-theme="dark"] {
+  --bg: #000; --card: #1c1c1e; --text: #f5f5f7; --muted: #a1a1a8; --line: #2f2f33;
+  --blue: #409cff; --tint: #10294a; --green: #30d158; --fill: #2c2c2e;
+  --nav: rgba(0,0,0,.78); --shadow: none;
+  --kw: #ff7ab2; --str: #ff8170; --type: #6bdfff;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { background: var(--bg); color: var(--text); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.wrap { width: min(1120px, 100% - 40px); margin: 0 auto; }
+section { padding: 64px 0; }
+h2 { font-size: clamp(30px, 4vw, 42px); letter-spacing: -.025em; line-height: 1.15; }
+.lead { color: var(--muted); margin: 8px 0 32px; max-width: 62ch; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
+
+nav.top { position: sticky; top: 0; z-index: 10; background: var(--nav); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-bottom: 1px solid var(--line); }
+nav.top .wrap { display: flex; align-items: center; height: 64px; gap: 26px; }
+.brand { font-weight: 700; margin-right: auto; }
+.brand span { color: var(--blue); }
+.links { display: flex; gap: 24px; font-size: 15px; color: var(--muted); }
+.links a:hover, .links a.on { color: var(--blue); }
+.switch { width: 51px; height: 31px; border-radius: 99px; background: #8e8e93; padding: 2px; transition: background .25s; flex: none; }
+.switch i { display: block; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.25); transition: transform .3s cubic-bezier(.22,1,.36,1); }
+.switch[aria-checked="true"] { background: #30d158; }
+.switch[aria-checked="true"] i { transform: translateX(20px); }
+
+.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; padding: 56px 0 64px; }
+.badge { display: inline-block; background: var(--tint); color: var(--blue); font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 99px; }
+h1 { font-size: clamp(42px, 6vw, 68px); letter-spacing: -.04em; line-height: 1.05; margin: 18px 0 10px; }
+h1 span { color: var(--blue); }
+.role { font-size: clamp(20px, 2.6vw, 27px); font-weight: 600; min-height: 1.6em; }
+.role::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 3px; background: var(--blue); vertical-align: -.12em; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.intro { color: var(--muted); margin: 14px 0 28px; max-width: 54ch; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { padding: 12px 22px; border-radius: 14px; font-weight: 600; font-size: 16px; background: var(--card); border: 1px solid var(--line); transition: transform .2s; }
+.btn:active { transform: scale(.96); }
+.btn.main { background: #0068d6; border-color: #0068d6; color: #fff; }
+
+.phone { width: 310px; height: 646px; margin: 0 auto; padding: 11px; border-radius: 56px; background: #111; border: 2px solid #55555a; box-shadow: 0 30px 70px rgba(0,0,0,.24); }
+.screen { position: relative; height: 100%; border-radius: 44px; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; }
+.island { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 88px; height: 26px; border-radius: 99px; background: #000; }
+[data-theme="dark"] .island { background: #1c1c1e; }
+.status { display: flex; justify-content: space-between; padding: 12px 24px 0; font-size: 13px; font-weight: 600; }
+.pane { flex: 1; padding: 22px 16px 0; overflow: hidden; }
+.pane[hidden] { display: none; }
+.pane h3 { font-size: 27px; letter-spacing: -.02em; margin-bottom: 12px; }
+.me { display: flex; align-items: center; gap: 12px; padding: 13px; border-radius: 16px; background: var(--card); }
+.avatar { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; background: linear-gradient(145deg, #ff9f43, #f05138); }
+.me b, .me small { display: block; line-height: 1.35; }
+.me small { color: var(--muted); font-size: 12.5px; }
+.widgets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+.widgets div { background: var(--card); border-radius: 16px; padding: 12px; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+.widgets b { display: block; font-size: 24px; color: var(--blue); letter-spacing: -.02em; }
+.list { background: var(--card); border-radius: 16px; font-size: 14px; }
+.list div { display: flex; justify-content: space-between; gap: 10px; padding: 10px 14px; }
+.list div + div { border-top: 1px solid var(--line); }
+.list span { color: var(--muted); text-align: right; }
+.code { background: var(--card); border-radius: 16px; padding: 14px; font: 11.5px/1.75 var(--mono); white-space: pre; overflow: hidden; }
+.k { color: var(--kw); } .s { color: var(--str); } .t { color: var(--type); }
+.ok { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--green); }
+.tabs { display: flex; border-top: 1px solid var(--line); background: var(--card); padding: 7px 12px 20px; }
+.tabs button { flex: 1; font-size: 11px; font-weight: 600; color: var(--muted); padding: 3px 0; border-radius: 10px; }
+.tabs svg { display: block; margin: 0 auto 2px; }
+.tabs [aria-selected="true"] { color: var(--blue); }
+svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+.about .card { padding: 28px; }
+.about p + p { margin-top: 14px; }
+.facts div { padding: 12px 0; }
+.facts div + div { border-top: 1px solid var(--line); }
+.facts dt { font-size: 14px; color: var(--muted); }
+.facts dd { margin: 0; font-weight: 600; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
+.stats .card { padding: 22px; font-size: 15px; color: var(--muted); }
+.stats b { display: block; font-size: 38px; line-height: 1.2; letter-spacing: -.03em; color: var(--blue); }
+
+.timeline { position: relative; padding-left: 34px; display: grid; gap: 22px; }
+.timeline::before { content: ""; position: absolute; left: 7px; top: 34px; bottom: 34px; width: 2px; background: var(--line); }
+.job { position: relative; padding: 28px; }
+.job::before { content: ""; position: absolute; left: -34px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: var(--blue); border: 4px solid var(--bg); box-shadow: 0 0 0 2px var(--blue); }
+.job header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 20px; }
+.job h3 { font-size: 22px; letter-spacing: -.015em; }
+.job header p { color: var(--blue); font-weight: 600; }
+.job time { color: var(--muted); font-size: 15px; }
+.job .sum { margin-top: 12px; }
+.job ul { margin: 12px 0 18px; padding-left: 20px; color: var(--muted); }
+.job li { margin: 7px 0; }
+.job li b { color: var(--text); }
+.job li::marker { color: var(--blue); }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pills span { background: var(--fill); border-radius: 99px; padding: 4px 12px; font-size: 14px; }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.grid .card { padding: 24px; }
+.grid h3 { font-size: 19px; margin-bottom: 12px; }
+.grid p { color: var(--muted); font-size: 16px; margin-bottom: 14px; }
+.edu { margin-top: 18px; padding: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; }
+.edu p { color: var(--muted); }
+.contact { display: grid; grid-template-columns: .85fr 1.15fr; gap: 20px; }
+.contact > * { min-width: 0; overflow: hidden; }
+.vcard { padding: 36px 20px 20px; text-align: center; display: flex; flex-direction: column; background: linear-gradient(180deg, var(--tint), var(--card) 58%); }
+.vcard .avatar { width: 108px; height: 108px; font-size: 40px; margin: 0 auto 14px; }
+.vcard h3 { font-size: 28px; letter-spacing: -.02em; line-height: 1.2; }
+.vcard > p { color: var(--muted); font-size: 16px; }
+.actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 24px 0 14px; }
+.actions > * { display: grid; place-items: center; height: 58px; border-radius: 16px; background: var(--bg); color: var(--blue); transition: transform .2s, background .2s; }
+.actions > *:hover { background: var(--fill); }
+.actions > *:active { transform: scale(.93); }
+svg.solid { fill: currentColor; stroke: none; }
+.inset { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding: 11px 8px 11px 16px; background: var(--bg); border-radius: 16px; text-align: left; }
+.inset small { display: block; font-size: 13px; color: var(--muted); }
+.inset a { color: var(--blue); overflow-wrap: anywhere; }
+.plain { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%; color: var(--blue); }
+.plain:active { background: var(--fill); }
+.chat { display: flex; flex-direction: column; height: 520px; }
+.chat-head { padding: 14px 16px 10px; text-align: center; border-bottom: 1px solid var(--line); font-size: 13px; }
+.chat-head .avatar { width: 44px; height: 44px; font-size: 16px; margin: 0 auto 4px; }
+.chat-log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.bubble { max-width: 80%; padding: 9px 15px; border-radius: 20px; font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; white-space: pre-wrap; animation: pop .35s cubic-bezier(.22,1.4,.36,1); }
+.bubble.in { align-self: flex-start; background: var(--fill); border-bottom-left-radius: 6px; transform-origin: 0 100%; }
+.bubble.out { align-self: flex-end; background: #0068d6; color: #fff; border-bottom-right-radius: 6px; transform-origin: 100% 100%; }
+@keyframes pop { from { opacity: 0; transform: scale(.7); } }
+.receipt { align-self: flex-end; font-size: 12px; color: var(--muted); padding-right: 4px; }
+.typing { display: flex; gap: 5px; padding: 14px 16px; }
+.typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); animation: dots 1s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes dots { 0%, 60%, 100% { opacity: .35; } 30% { opacity: 1; } }
+.topics { display: flex; gap: 8px; overflow-x: auto; padding: 4px 16px 10px; scrollbar-width: none; }
+.topics::-webkit-scrollbar { display: none; }
+.topics button { flex: none; border: 1px solid var(--line); color: var(--blue); border-radius: 99px; padding: 7px 14px; font-size: 15px; transition: transform .2s; }
+.topics button:active { transform: scale(.95); }
+.composer { display: flex; align-items: flex-end; gap: 6px; padding: 0 14px 6px 8px; }
+.bar { flex: 1; min-width: 0; display: flex; align-items: flex-end; border: 1px solid var(--line); border-radius: 22px; padding: 4px; background: var(--bg); }
+.bar:focus-within { border-color: var(--blue); }
+.bar textarea { flex: 1; min-width: 0; height: 34px; max-height: 110px; resize: none; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: 16px; line-height: 22px; padding: 6px 10px; }
+.send { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #0068d6; color: #fff; transition: transform .2s, opacity .2s; }
+.send:disabled { opacity: .35; cursor: default; }
+.send:not(:disabled):active { transform: scale(.88); }
+.send svg { width: 19px; height: 19px; stroke-width: 2.6; }
+.chat-note { text-align: center; font-size: 12.5px; color: var(--muted); padding: 0 14px 12px; }
+footer { text-align: center; color: var(--muted); font-size: 14px; padding: 0 0 40px; }
+.bottom { display: none; }
+
+.stats button.card { text-align: left; transition: transform .25s, border-color .25s; }
+.stats button.card:hover { transform: translateY(-4px); border-color: var(--blue); }
+.stats button.card:active { transform: scale(.97); }
+.stats small { display: block; margin-top: 10px; color: var(--blue); font-size: 14px; font-weight: 600; }
+.pills button { background: var(--tint); color: var(--blue); border-radius: 99px; padding: 4px 12px; font-size: 14px; transition: transform .2s; }
+.pills button:hover { transform: translateY(-2px); }
+.pills button:active { transform: scale(.94); }
+.job li { border-radius: 8px; animation: appear .35s ease; outline: none; }
+.job li.flash { animation: flash 2s ease; }
+@keyframes appear { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes flash { 0%, 60% { background: var(--tint); box-shadow: 0 0 0 6px var(--tint); } }
+.phone { transition: transform .25s ease-out; }
+.island { z-index: 2; display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; transition: width .4s cubic-bezier(.22,1,.36,1), height .4s cubic-bezier(.22,1,.36,1); }
+.island.open { width: 200px; height: 34px; }
+.list button { display: flex; justify-content: space-between; gap: 10px; width: 100%; padding: 10px 14px; }
+.list button:active { background: var(--fill); }
+.list button span::after { content: " \203A"; color: var(--blue); font-weight: 700; }
+.list * + button, .list button + * { border-top: 1px solid var(--line); }
+.sheet { position: fixed; inset: auto 0 0; margin: 0 auto; width: min(640px, 100%); max-width: none; max-height: 75vh; overflow: auto; border: 0; border-radius: 26px 26px 0 0; padding: 10px 24px calc(28px + env(safe-area-inset-bottom)); background: var(--card); color: var(--text); }
+.sheet[open] { animation: slide .4s cubic-bezier(.22,1,.36,1); }
+.sheet::backdrop { background: rgba(0,0,0,.45); }
+@keyframes slide { from { transform: translateY(100%); } }
+.grab { width: 38px; height: 5px; border-radius: 9px; background: #8e8e93; margin: 0 auto 14px; }
+.sheet header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.sheet header h3 { font-size: 24px; }
+.sheet header button { color: var(--blue); font-weight: 600; padding: 6px; }
+.sheet h4 { margin: 18px 0 8px; color: var(--muted); font-size: 15px; }
+.sheet .item { display: block; width: 100%; text-align: left; background: var(--bg); border-radius: 14px; padding: 12px 14px; margin-top: 8px; font-size: 16px; }
+.toast { position: fixed; top: 80px; left: 50%; transform: translate(-50%, -30px); z-index: 20; background: var(--text); color: var(--bg); padding: 10px 20px; border-radius: 99px; font-size: 15px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 860px) {
+  .links { display: none; }
+  .hero, .about, .contact { grid-template-columns: 1fr; }
+  .hero { padding-top: 36px; }
+  .grid { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  section { padding: 44px 0; }
+  footer { padding-bottom: 110px; }
+  .bottom { display: flex; position: fixed; inset: auto 0 0; z-index: 10; background: var(--nav); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-top: 1px solid var(--line); padding: 8px 8px calc(10px + env(safe-area-inset-bottom)); }
+  .bottom a { flex: 1; text-align: center; font-size: 11px; font-weight: 600; color: var(--muted); }
+  .bottom a.on { color: var(--blue); }
+  .bottom svg { display: block; margin: 0 auto 2px; }
+}
+@media (max-width: 480px) {
+  .job, .about .card { padding: 20px; }
+  .timeline { padding-left: 26px; }
+  .job::before { left: -26px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Nihar <span>Buliya</span></a>
+    <div class="links">
+      <a href="#about">About</a><a href="#journey">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    </div>
+    <button class="switch" id="theme" role="switch" aria-checked="false" aria-label="Dark mode"><i></i></button>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <span class="badge">Hello, welcome to my portfolio</span>
+      <h1>I'm <span>Nihar Buliya</span></h1>
+      <p class="role" id="role">iOS Developer</p>
+      <p class="intro">I build secure, scalable iPhone apps and reusable UI component libraries with Swift, SwiftUI and UIKit. I'm currently the primary iOS engineer for NS Companion at Stryker, and before that I worked on a consumer finance app used by millions at Bajaj Finserv.</p>
+      <div class="btns">
+        <a class="btn main" href="#journey">View My Work</a>
+        <a class="btn" href="#contact">Contact Me</a>
+        <a class="btn" href="https://github.com/niharbuliya" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <div class="phone">
+      <div class="screen">
+        <div class="island" id="island" aria-hidden="true"></div>
+        <div class="status" aria-hidden="true"><span>9:41</span><span>5G</span></div>
+        <div class="pane" id="p-profile" role="tabpanel" aria-labelledby="t-profile">
+          <h3>Profile</h3>
+          <div class="me"><div class="avatar" aria-hidden="true">NB</div><div><b>Nihar Buliya</b><small>Software Engineer II (iOS)</small><small>Stryker</small></div></div>
+          <div class="widgets">
+            <div><b>4+</b>years building iOS apps</div><div><b>-25%</b>crash rate</div>
+            <div><b>+40%</b>app monetization</div><div><b>-50%</b>release cycle time</div>
+          </div>
+          <div class="list"><div>Language<span>Swift</span></div><div>UI<span>SwiftUI, UIKit</span></div><div>Architecture<span>MVVM, VIPER</span></div></div>
+        </div>
+        <div class="pane" id="p-code" role="tabpanel" aria-labelledby="t-code" hidden>
+          <h3>Nihar.swift</h3>
+          <div class="code"><span class="k">import</span> SwiftUI
+
+<span class="k">struct</span> <span class="t">Nihar</span>: <span class="t">View</span> {
+  <span class="k">let</span> stack = [
+    <span class="s">"Swift"</span>, <span class="s">"SwiftUI"</span>,
+    <span class="s">"UIKit"</span>, <span class="s">"Combine"</span>
+  ]
+
+  <span class="k">var</span> body: <span class="k">some</span> <span class="t">View</span> {
+    <span class="t">List</span>(stack, id: \.<span class="k">self</span>) {
+      <span class="t">Text</span>($0)
+    }
+    .navigationTitle(<span class="s">"iOS"</span>)
+  }
+}</div>
+          <p class="ok">✓ Build Succeeded</p>
+        </div>
+        <div class="pane" id="p-kit" role="tabpanel" aria-labelledby="t-kit" hidden>
+          <h3>Frameworks</h3>
+          <div class="list"><div>Vision<span>On-device OCR</span></div><div>Speech<span>Voice search</span></div><div>Keychain<span>Credentials</span></div><div>APNs<span>Push alerts</span></div><div>AVFoundation<span>Audio</span></div><div>Core Data<span>Persistence</span></div><div>XCTest<span>Unit and UI tests</span></div></div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="iPhone preview">
+          <button role="tab" id="t-profile" aria-controls="p-profile" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg>Profile</button>
+          <button role="tab" id="t-code" aria-controls="p-code" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Code</button>
+          <button role="tab" id="t-kit" aria-controls="p-kit" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>Frameworks</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p class="lead">A little about who I am and how I work.</p>
+    <div class="about">
+      <div class="card">
+        <p>I'm an iOS developer with 4+ years of experience taking apps from first architecture decisions to production release. I studied Computer Science at Vellore Institute of Technology, joined Bajaj Finserv Direct as a full-stack intern, and then moved into iOS.</p>
+        <p>There I worked on a large, modular finance app used by millions: building a shared UI component library, tightening network security, improving stability and launching features like multi-bank account linking and voice search. I also reviewed code and mentored junior engineers and interns.</p>
+        <p>Today at Stryker I own the NS Companion iOS app end to end—covering SwiftUI architecture, reusable components and design tokens, accessibility (VoiceOver and Dynamic Type), testing and CI/CD delivery. I care about code that is secure, accessible, easy to test and easy for the next developer to build on.</p>
+      </div>
+      <dl class="card facts">
+        <div><dt>Current role</dt><dd>Software Engineer II (iOS), Stryker</dd></div>
+        <div><dt>Focus</dt><dd>Architecture, design systems, security</dd></div>
+        <div><dt>Main stack</dt><dd>Swift, SwiftUI, UIKit, SPM</dd></div>
+        <div><dt>Education</dt><dd>B.Tech, Computer Science, VIT</dd></div>
+      </dl>
+    </div>
+    <div class="stats">
+      <button class="card" data-jump="40% higher monetization"><b>+40%</b>app monetization from the Credit Health Report<small>See how</small></button>
+      <button class="card" data-jump="30% higher engagement"><b>+30%</b>user engagement from multi-bank selection<small>See how</small></button>
+      <button class="card" data-jump="25% lower crash rate"><b>-25%</b>crash rate after profiling with Instruments<small>See how</small></button>
+      <button class="card" data-jump="50% shorter release cycle"><b>-50%</b>release cycle time with better CI/CD<small>See how</small></button>
+    </div>
+  </section>
+
+  <section id="journey">
+    <h2>My Professional Journey</h2>
+    <p class="lead">What I've built, improved and shipped so far.</p>
+    <div class="timeline">
+      <article class="card job">
+        <header><div><h3>Software Engineer II (iOS)</h3><p>Stryker</p></div><time>Nov 2025 – Present</time></header>
+        <p class="sum">Primary iOS engineer for NS Companion, an enterprise app used internally by Stryker employees.</p>
+        <ul>
+          <li><b>End-to-end ownership:</b> drive architecture, technical decisions, SwiftUI development, testing and production releases.</li>
+          <li><b>First release phase:</b> designed and delivered the first phase of the app in Swift and SwiftUI, on a secure and scalable foundation.</li>
+          <li><b>Solution design and teamwork:</b> work with engineering, QA, DevOps and product to turn requirements into features, balancing performance, security, usability and maintainability.</li>
+          <li><b>Design system and accessibility:</b> build modular SwiftUI components and design tokens from Figma specs, with VoiceOver and Dynamic Type built in by default.</li>
+          <li><b>On-device OCR:</b> built text recognition with Apple's Vision framework to extract data and reduce manual input.</li>
+          <li><b>Secure by design:</b> store sensitive credentials with Apple Keychain Services and integrate REST APIs with authentication and error handling.</li>
+          <li><b>Push notifications:</b> implemented APNs-based internal alerts with real-time backend integration.</li>
+          <li><b>Automated testing:</b> integrated XCTest, XCUITest and snapshot/visual regression checks into Jenkins and GitHub Actions for faster feedback.</li>
+          <li><b>Performance:</b> diagnose rendering, CPU and memory bottlenecks with Xcode Instruments to keep the app stable.</li>
+          <li><b>Maintainability and localization:</b> built shared utilities and reusable modules, and replaced hardcoded strings with a scalable multi-language setup.</li>
+        </ul>
+        <div class="pills"><span>Swift</span><span>SwiftUI</span><span>SPM</span><span>Vision</span><span>Keychain</span><span>APNs</span><span>VoiceOver</span><span>XCTest</span><span>GitHub Actions</span></div>
+      </article>
+      <article class="card job">
+        <header><div><h3>Software Engineer II (iOS)</h3><p>Bajaj Finserv Direct Limited</p></div><time>Jul 2022 – Nov 2025</time></header>
+        <p class="sum">Built features, shared UI libraries and performance fixes for a large-scale consumer finance app with millions of active users.</p>
+        <ul>
+          <li><b>40% higher monetization:</b> led the Credit Health Report module, with secure in-app purchases and integrated analytics.</li>
+          <li><b>30% higher engagement:</b> designed and launched multi-bank selection for linking accounts across financial institutions.</li>
+          <li><b>25% lower crash rate:</b> found memory leaks and CPU bottlenecks with Xcode Instruments and optimized heavy UI flows.</li>
+          <li><b>25% better feature discoverability:</b> built voice search with Apple's Speech framework, improving accessibility for visually impaired users.</li>
+          <li><b>50% shorter release cycle:</b> improved Jenkins and GitHub Actions CI/CD pipelines with QA and DevOps.</li>
+          <li><b>Shared component library:</b> built reusable UI components and utilities for a large modular codebase, reducing duplication and speeding up work across teams.</li>
+          <li><b>Component API design:</b> designed APIs supporting multi-brand themes, state transitions and dynamic layouts.</li>
+          <li><b>Security:</b> implemented SSL Pinning to protect network communication and user data, in line with industry standards.</li>
+          <li><b>Code quality:</b> supported maintainable, testable development through modular architecture, automated testing and continuous integration.</li>
+          <li><b>Leadership:</b> led code reviews, set coding standards and mentored junior engineers and interns.</li>
+        </ul>
+        <div class="pills"><span>Swift</span><span>UIKit</span><span>Design Systems</span><span>Speech</span><span>In-App Purchases</span><span>SSL Pinning</span><span>Instruments</span><span>Jenkins</span></div>
+      </article>
+      <article class="card job">
+        <header><div><h3>Software Engineer Intern (Full Stack)</h3><p>Bajaj Finserv Direct Limited</p></div><time>Jan 2022 – Jul 2022</time></header>
+        <ul>
+          <li><b>Vehicle marketplace:</b> developed a platform for booking test drives and buying vehicles from local dealers.</li>
+          <li><b>100+ orders in the first month:</b> contributed through backend integration and UX improvements.</li>
+        </ul>
+        <div class="pills"><span>Full Stack</span><span>Backend Integration</span><span>UX Optimization</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>iOS Toolkit</h2>
+    <p class="lead">The languages, frameworks and practices I use to build and ship apps. Tap a blue skill to see where I used it.</p>
+    <div class="grid">
+      <div class="card"><h3>Languages and Core UI</h3><div class="pills"><span>Swift</span><span>SwiftUI</span><span>UIKit</span><span>Combine</span><span>Swift Concurrency</span><span>Kotlin</span><span>Dart</span></div></div>
+      <div class="card"><h3>Design Systems and Accessibility</h3><div class="pills"><span>Component APIs</span><span>Design Tokens</span><span>SPM</span><span>VoiceOver</span><span>Dynamic Type</span><span>Figma to Code</span></div></div>
+      <div class="card"><h3>Apple Frameworks</h3><div class="pills"><span>Vision</span><span>Speech</span><span>AVFoundation</span><span>Core Data</span><span>UserNotifications</span><span>APNs</span></div></div>
+      <div class="card"><h3>Architecture and Security</h3><div class="pills"><span>MVVM</span><span>VIPER</span><span>Clean Architecture</span><span>SOLID</span><span>Keychain</span><span>SSL Pinning</span></div></div>
+      <div class="card"><h3>Performance and Testing</h3><div class="pills"><span>Instruments</span><span>ARC</span><span>GCD</span><span>XCTest</span><span>XCUITest</span><span>Snapshot Testing</span></div></div>
+      <div class="card"><h3>Delivery and Practices</h3><div class="pills"><span>Jenkins</span><span>GitHub Actions</span><span>Fastlane</span><span>TestFlight</span><span>Localization</span><span>AI Workflows</span></div></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects and Education</h2>
+    <p class="lead">Smaller apps I've built outside of work, and where I studied.</p>
+    <div class="grid">
+      <div class="card"><h3>Xylophone App</h3><p>A custom audio engine with streaming and buffer optimization.</p><div class="pills"><span>UIKit</span><span>AVFoundation</span></div></div>
+      <div class="card"><h3>To-do App</h3><p>Diff-driven UI updates with offline persistence.</p><div class="pills"><span>SwiftUI</span><span>MVVM</span></div></div>
+      <div class="card"><h3>Habit Tracker</h3><p>A cross-platform app focused on state management and event-driven design.</p><div class="pills"><span>Flutter</span><span>Dart</span></div></div>
+    </div>
+    <div class="card edu"><div><h3>B.Tech in Computer Science Engineering</h3><p>Vellore Institute of Technology, 2018 – 2022</p></div><p>GPA 8.71</p></div>
+  </section>
+
+  <section id="contact">
+    <h2>Let's Connect</h2>
+    <p class="lead">Save my contact, or start a message.</p>
+    <div class="contact">
+      <div class="card vcard">
+        <div class="avatar" aria-hidden="true">NB</div>
+        <h3>Nihar Buliya</h3>
+        <p>Software Engineer II (iOS)</p>
+        <p>Stryker</p>
+        <div class="actions">
+          <a href="mailto:nihar.buliya@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg></a>
+          <a href="https://www.linkedin.com/in/niharbuliya/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a href="https://github.com/niharbuliya" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+          <button type="button" id="vcard" aria-label="Save contact card" title="Save contact card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M2 21c0-4 3.5-7 8-7 1.5 0 2.9.3 4 1M19 13v8M15 17h8"/></svg></button>
+        </div>
+        <div class="inset">
+          <div><small>email</small><a href="mailto:nihar.buliya@gmail.com">nihar.buliya@gmail.com</a></div>
+          <button type="button" class="plain" id="copy" aria-label="Copy email address" title="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V5a1 1 0 0 1 1-1h10v1"/></svg></button>
+        </div>
+      </div>
+
+      <div class="card chat">
+        <div class="chat-head"><div class="avatar" aria-hidden="true">NB</div>Nihar</div>
+        <div class="chat-log" id="chat-log" role="log" aria-label="Messages" tabindex="0">
+          <div class="bubble in">Hi, I'm Nihar 👋</div>
+          <div class="bubble in">What would you like to talk about?</div>
+        </div>
+        <div class="topics" role="group" aria-label="Suggested messages">
+          <button type="button" data-topic="role">iOS role</button>
+          <button type="button" data-topic="collab">Work together</button>
+          <button type="button" data-topic="ios">Talk iOS</button>
+          <button type="button" data-topic="hi">Say hi</button>
+        </div>
+        <form class="composer" id="composer">
+          <button type="button" class="plain" id="c-copy" aria-label="Copy message" title="Copy message"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V5a1 1 0 0 1 1-1h10v1"/></svg></button>
+          <div class="bar">
+            <textarea id="c-msg" rows="1" placeholder="Message" aria-label="Message"></textarea>
+            <button class="send" id="c-send" aria-label="Send with your mail app" title="Send with your mail app" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
+          </div>
+        </form>
+        <p class="chat-note">Opens in your mail app to send</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>© 2026 Nihar Buliya</footer>
+
+<nav class="bottom" aria-label="Sections">
+  <a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg>About</a>
+  <a href="#journey"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></svg>Work</a>
+  <a href="#skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>Skills</a>
+  <a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>Projects</a>
+  <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>Contact</a>
+</nav>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="grab" aria-hidden="true"></div>
+  <header><h3 id="sheet-title"></h3><button id="sheet-close">Done</button></header>
+  <div id="sheet-body"></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const themeBtn = document.getElementById('theme');
+function setTheme(dark) {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  themeBtn.setAttribute('aria-checked', dark);
+}
+let saved = null;
+try { saved = localStorage.getItem('theme'); } catch {}
+setTheme(saved === 'dark');
+themeBtn.onclick = () => {
+  const dark = themeBtn.getAttribute('aria-checked') !== 'true';
+  setTheme(dark);
+  try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+};
+
+const tabs = [...document.querySelectorAll('[role=tab]')];
+function selectTab(tab) {
+  tabs.forEach(t => {
+    const on = t === tab;
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  });
+}
+tabs.forEach((tab, i) => {
+  tab.onclick = () => selectTab(tab);
+  tab.onkeydown = e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    const next = tabs[(i + step + tabs.length) % tabs.length];
+    selectTab(next); next.focus();
+  };
+});
+selectTab(tabs[0]);
+
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const roles = ['iOS Developer', 'Swift and SwiftUI Engineer', 'Software Engineer II at Stryker'];
+  const el = document.getElementById('role');
+  let r = 0, n = roles[0].length, deleting = true;
+  const tick = () => {
+    n += deleting ? -1 : 1;
+    el.textContent = roles[r].slice(0, n);
+    let wait = deleting ? 35 : 70;
+    if (n === 0) { deleting = false; r = (r + 1) % roles.length; wait = 250; }
+    else if (n === roles[r].length) { deleting = true; wait = 2200; }
+    setTimeout(tick, wait);
+  };
+  setTimeout(tick, 2200);
+}
+
+const navLinks = [...document.querySelectorAll('.links a, .bottom a')];
+const observer = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+}), { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('section').forEach(s => observer.observe(s));
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const jobs = [...document.querySelectorAll('.job')];
+
+function jumpTo(li) {
+  li.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+  li.tabIndex = -1;
+  li.focus({ preventScroll: true });
+  li.classList.remove('flash');
+  void li.offsetWidth;
+  li.classList.add('flash');
+  setTimeout(() => li.classList.remove('flash'), 2000);
+}
+document.querySelectorAll('[data-jump]').forEach(btn => {
+  btn.onclick = () => jumpTo([...document.querySelectorAll('.job li')].find(li => li.textContent.startsWith(btn.dataset.jump)));
+});
+
+// Skills open a sheet listing where each one was used
+const aliases = { 'Component APIs': 'component API|designed APIs', 'Figma to Code': 'Figma', 'Snapshot Testing': 'snapshot', 'Localization': 'multi-language', 'Design Tokens': 'design tokens' };
+const sheet = document.getElementById('sheet');
+const sheetBody = document.getElementById('sheet-body');
+function findUses(skill) {
+  const re = new RegExp('\\b(' + (aliases[skill] || skill) + ')\\b', 'i');
+  const uses = jobs.map(job => ({
+    title: job.querySelector('header p').textContent + ', ' + job.querySelector('time').textContent,
+    points: [...job.querySelectorAll('li')].filter(li => re.test(li.textContent)),
+    tagged: [...job.querySelectorAll('.pills span')].some(p => re.test(p.textContent))
+  })).filter(u => u.points.length || u.tagged);
+  document.querySelectorAll('#projects .grid .card').forEach(card => {
+    if ([...card.querySelectorAll('p, .pills span')].some(el => re.test(el.textContent))) uses.push({ title: card.querySelector('h3').textContent, points: [], text: card.querySelector('p').textContent });
+  });
+  return uses;
+}
+function openSkill(skill, uses) {
+  document.getElementById('sheet-title').textContent = skill;
+  sheetBody.replaceChildren();
+  uses.forEach(use => {
+    const h = document.createElement('h4');
+    h.textContent = use.title;
+    sheetBody.append(h);
+    use.points.forEach(li => {
+      const b = document.createElement('button');
+      b.className = 'item';
+      b.textContent = li.textContent;
+      b.onclick = () => { sheet.close(); jumpTo(li); };
+      sheetBody.append(b);
+    });
+    if (!use.points.length) {
+      const p = document.createElement('p');
+      p.textContent = use.text || 'Part of the tech stack for this role.';
+      sheetBody.append(p);
+    }
+  });
+  sheet.showModal();
+  sheet.scrollTop = 0;
+}
+function makeTappable(el, skill) {
+  const uses = findUses(skill);
+  if (!uses.length) return;
+  const b = document.createElement('button');
+  b.innerHTML = el.innerHTML;
+  b.setAttribute('aria-haspopup', 'dialog');
+  b.onclick = () => openSkill(skill, uses);
+  el.replaceWith(b);
+}
+document.querySelectorAll('#skills .pills span').forEach(el => makeTappable(el, el.textContent));
+document.querySelectorAll('#p-kit .list div').forEach(el => makeTappable(el, el.firstChild.textContent));
+document.getElementById('sheet-close').onclick = () => sheet.close();
+sheet.onclick = e => { if (e.target === sheet && e.clientY < sheet.getBoundingClientRect().top) sheet.close(); };
+
+// Dynamic Island reacts to the iPhone tabs
+const island = document.getElementById('island');
+const islandText = { 't-profile': "Hi, I'm Nihar", 't-code': 'Build Succeeded', 't-kit': 'Tap a framework' };
+let islandTimer;
+document.querySelector('.tabs').addEventListener('click', e => {
+  const tab = e.target.closest('[role=tab]');
+  if (!tab) return;
+  island.textContent = islandText[tab.id];
+  island.classList.add('open');
+  clearTimeout(islandTimer);
+  islandTimer = setTimeout(() => { island.classList.remove('open'); island.textContent = ''; }, 1800);
+});
+
+// iPhone tilts towards the pointer
+if (!calm && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const hero = document.querySelector('.hero'), phone = document.querySelector('.phone');
+  hero.onpointermove = e => {
+    const r = phone.getBoundingClientRect();
+    const x = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / 500));
+    const y = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / 400));
+    phone.style.transform = `perspective(1100px) rotateY(${x * 10}deg) rotateX(${-y * 7}deg)`;
+  };
+  hero.onpointerleave = () => { phone.style.transform = ''; };
+}
+
+// Impact numbers count up once
+if (!calm) {
+  const counter = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    counter.unobserve(e.target);
+    const final = e.target.textContent, target = parseInt(final.slice(1)), start = performance.now();
+    const step = now => {
+      const t = Math.min(1, Math.max(0, (now - start) / 1100));
+      e.target.textContent = t === 1 ? final : final[0] + Math.round(target * (1 - (1 - t) ** 3)) + '%';
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }), { threshold: .6 });
+  document.querySelectorAll('.stats b').forEach(b => counter.observe(b));
+}
+
+let toastTimer;
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+}
+document.getElementById('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText('nihar.buliya@gmail.com'); showToast('Email copied'); }
+  catch { showToast('nihar.buliya@gmail.com'); }
+};
+
+// Messages-style composer: suggestions fill the field, the arrow opens the visitor's mail app
+const topics = {
+  role: { subject: 'iOS role', text: "Hi Nihar, I'd like to talk to you about an iOS role." },
+  collab: { subject: 'Working together', text: "Hi Nihar, I have an app idea and I'd like to work with you on it." },
+  ios: { subject: 'iOS development', text: "Hi Nihar, I'd love to talk about iOS development with you." },
+  hi: { subject: 'Hello from your portfolio', text: 'Hi Nihar, I saw your portfolio and wanted to say hello!' }
+};
+let topic = 'hi';
+const chatLog = document.getElementById('chat-log');
+const msg = document.getElementById('c-msg');
+const sendBtn = document.getElementById('c-send');
+function addToChat(className, text) {
+  const el = document.createElement('div');
+  el.className = className;
+  el.textContent = text;
+  chatLog.append(el);
+  chatLog.scrollTop = chatLog.scrollHeight;
+  return el;
+}
+function resizeMsg() {
+  msg.style.height = '34px';
+  msg.style.height = Math.min(110, msg.scrollHeight) + 'px';
+  sendBtn.disabled = !msg.value.trim();
+}
+msg.addEventListener('input', resizeMsg);
+document.querySelectorAll('[data-topic]').forEach(b => {
+  b.onclick = () => {
+    topic = b.dataset.topic;
+    msg.value = topics[topic].text;
+    resizeMsg();
+    msg.focus({ preventScroll: true });
+  };
+});
+document.getElementById('c-copy').onclick = async () => {
+  if (!msg.value.trim()) return showToast('Write a message first');
+  try { await navigator.clipboard.writeText(msg.value.trim()); showToast('Message copied'); }
+  catch { showToast('Could not copy the message'); }
+};
+document.getElementById('composer').onsubmit = e => {
+  e.preventDefault();
+  const text = msg.value.trim();
+  if (!text) return;
+  const subject = topics[topic].subject;
+  addToChat('bubble out', text);
+  addToChat('receipt', 'Opening in Mail');
+  msg.value = '';
+  resizeMsg();
+  topic = 'hi';
+  const typing = addToChat('bubble in typing', '');
+  typing.append(...[1, 2, 3].map(() => document.createElement('i')));
+  chatLog.scrollTop = chatLog.scrollHeight;
+  setTimeout(() => { typing.remove(); addToChat('bubble in', 'Thanks! Just press send in your mail app and it will reach me.'); }, 1200);
+  location.href = `mailto:nihar.buliya@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+};
+
+document.getElementById('vcard').onclick = () => {
+  const vcf = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    'N:Buliya;Nihar;;;',
+    'FN:Nihar Buliya',
+    'ORG:Stryker',
+    'TITLE:Software Engineer II (iOS)',
+    'EMAIL;TYPE=INTERNET:nihar.buliya@gmail.com',
+    'URL:https://www.linkedin.com/in/niharbuliya/',
+    'NOTE:GitHub: https://github.com/niharbuliya',
+    'END:VCARD'
+  ].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([vcf], { type: 'text/vcard' }));
+  a.download = 'Nihar_Buliya.vcf';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  showToast('Contact card downloaded');
+};
+</script>
+</body>
+</html>
